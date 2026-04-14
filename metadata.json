@@ -1,0 +1,6 @@
+{
+  "name": "AgriHelper",
+  "description": "A comprehensive digital assistant for farmers featuring weather forecasts, crop disease detection, market prices, and community support.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["AI Disease Detection", "Weather Forecasting", "Market Prices", "Farmer Community"]
+}

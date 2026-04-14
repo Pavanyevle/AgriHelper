@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores farmer profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "village": { "type": "string" },
+        "cropType": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "phoneNumber"]
+    },
+    "Post": {
+      "title": "Community Post",
+      "description": "Posts shared by farmers in the community.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "content": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "likes": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "content", "createdAt"]
+    },
+    "Crop": {
+      "title": "Crop Information",
+      "description": "Details about different crops.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "season": { "type": "string" },
+        "waterRequirement": { "type": "string" },
+        "fertilizerGuide": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" }
+      }
+    },
+    "MarketPrice": {
+      "title": "Market Price",
+      "description": "Current mandi prices for crops.",
+      "type": "object",
+      "properties": {
+        "cropName": { "type": "string" },
+        "price": { "type": "number" },
+        "unit": { "type": "string" },
+        "mandi": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents."
+    },
+    "/posts/{postId}": {
+      "schema": "Post",
+      "description": "Community posts."
+    },
+    "/crops/{cropId}": {
+      "schema": "Crop",
+      "description": "Static crop information."
+    },
+    "/marketPrices/{priceId}": {
+      "schema": "MarketPrice",
+      "description": "Real-time market prices."
+    }
+  }
+}
